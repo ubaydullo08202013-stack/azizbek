@@ -1,0 +1,60 @@
+@import "tailwindcss";
+
+@theme {
+  --font-mono: "Courier New", Courier, monospace;
+}
+
+:root {
+  --bg-color: #05070a;
+  --accent-glow: rgba(0, 255, 65, 0.3);
+  --primary-green: #00ff41;
+  --enemy-red: #ff3131;
+  --ui-panel: rgba(10, 15, 25, 0.85);
+}
+
+body {
+  background-color: var(--bg-color);
+  color: var(--primary-green);
+  font-family: var(--font-mono);
+}
+
+.grid-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: 
+    linear-gradient(rgba(0, 255, 65, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 255, 65, 0.05) 1px, transparent 1px);
+  background-size: 40px 40px;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.tactical-panel {
+  background: var(--ui-panel);
+  border: 1px solid var(--primary-green);
+  box-shadow: 0 0 15px var(--accent-glow);
+  clip-path: polygon(0 0, 100% 0, 95% 100%, 5% 100%);
+}
+
+.health-bit {
+  background: var(--primary-green);
+  border: 1px solid #000;
+  box-shadow: 0 0 5px var(--primary-green);
+}
+
+.health-bit.damaged {
+  background: #1a1a1a;
+  box-shadow: none;
+  border-color: #333;
+}
+
+.key-btn {
+  border: 1px solid var(--primary-green);
+  padding: 0px 6px;
+  margin: 0 2px;
+  background: rgba(0, 255, 65, 0.1);
+  font-size: 0.8em;
+}
